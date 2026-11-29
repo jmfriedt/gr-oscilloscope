@@ -20,6 +20,7 @@ list(APPEND oscilloscope_sources
     oscilloscope_impl_agilent.cc
     oscilloscope_impl_rigol.cc
     oscilloscope_impl_siglent.cc
+    oscilloscope_impl_siglent_e02.cc
     oscilloscope_impl_lecroy.cc
     oscilloscope_impl_rohdeschwarz.cc
     oscilloscope_impl_tektronix.cc

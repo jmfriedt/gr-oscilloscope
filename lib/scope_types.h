@@ -18,7 +18,8 @@ enum scope_type_t : int
   SCOPE_TEKTRONIX     = 3,
   SCOPE_RIGOL         = 4,
   SCOPE_LECROY        = 5,
-  SCOPE_SIGLENT       = 6
+  SCOPE_SIGLENT_E02   = 6,
+  SCOPE_SIGLENT_EN11  = 7
 };
 
 } // namespace oscilloscope
