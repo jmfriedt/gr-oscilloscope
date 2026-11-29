@@ -1,7 +1,22 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Siglent SDS2000X Plus oscilloscope backend.
+ * Siglent oscilloscope backend, for models compatible with communication protocol EN11.
+ * Based on "Programming Guide EN11" from https://www.siglenteu.com/download/17659/
+ * Should be valid for the following models:
+ *
+ *                         Version for New Commands
+ * SDS5000X                0.9.0 and later
+ * SDS2000X Plus           1.3.5R3 and later    tested
+ * SDS6000 Pro / SDS6000A  1.1.7.0 and later
+ * SHS800X / SHS1000X      1.1.9 and later
+ * SDS2000X HD             1.2.0.2 and later
+ * SDS6000L                1.0.1.0
+ * SDS1000X HD             1.1.0.2
+ * SDS7000A                1.0.7.0
+ * SDS800X HD              1.1.3.1
+ * SDS3000X HD             1.0.3.0
+ *
  * Implements waveform acquisition over VXI-11 using SCPI commands.
  * Communication principle:
  * - Explicit single acquisition (:TRIG:MODE SING), completion polled with :TRIG:STAT?
@@ -9,7 +24,6 @@
  *   (the Siglent :WAV:PRE? answer is a 346-byte *binary* WAVEDESC block, not
  *   a comma-separated ASCII string as on Rigol, so it is not parsed here)
  * - Raw waveform transfer (:WAV:DATA?) by chunks of at most SIGLENT_CHUNK points
- * see https://siglentna.com/wp-content/uploads/dlm_uploads/2017/10/ProgrammingGuide_forSDS-1-1.pdf
  */
 
 #include "oscilloscope_impl_siglent.h"
